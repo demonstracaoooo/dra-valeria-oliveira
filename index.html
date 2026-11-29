@@ -76,6 +76,27 @@ footer .wrap { padding-bottom: 24px; }
   .footer-map { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
 }
 </style>
+<style>
+.hero figure { animation: hero-photo-in 700ms var(--ease) both; }
+@keyframes hero-photo-in {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+@media (max-width: 760px) {
+  header { background: linear-gradient(#211c19d9, #211c1938 85%, transparent); }
+  header .wrap { border-bottom: 0; }
+  .hero { padding-top: 0; }
+  .hero figure { height: clamp(290px, 62svh, 560px); }
+  .hero figure img {
+    transform: none;
+    animation: mobile-photo-in 680ms var(--ease) both;
+  }
+  @keyframes mobile-photo-in {
+    from { opacity: .3; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+</style>
 </head><body><div class="progress" aria-hidden="true"></div>
 <header><div class="wrap"><a class="brand" href="#inicio"><span class="mark" aria-hidden="true">V</span><span>Dra. Valéria Oliveira<small>Odontologia · Belém</small></span></a><nav aria-label="Menu"><a href="#atendimento">Atendimento</a><a href="#localizacao">Localização</a></nav><a class="button" href="tel:+5591981920321">Ligar para o consultório <span aria-hidden="true">↗</span></a></div></header>
 <main id="inicio"><div class="wrap"><section class="hero" aria-labelledby="titulo"><div class="hero-copy"><div class="eyebrow"><span class="dot"></span>Plantão odontológico em Belém</div><h1 id="titulo"><span><b>Urgência</b></span><span><b>odontológica <em>24h.</em></b></span></h1><p class="intro">Dor de dente, trauma ou dente quebrado? Fale com o consultório da Dra. Valéria Oliveira, no bairro Nazaré, para confirmar o atendimento.</p><div class="actions"><a class="button" href="tel:+5591981920321">Ligar agora <span aria-hidden="true">↗</span></a><a class="button secondary" href="#localizacao">Como chegar <span aria-hidden="true">↓</span></a></div></div><figure><img src="https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QxNpHVEtetueg77hcWHtZqXfIhlOS-ZdHjBUOideE9pWiZVnVGcQkFLRfY-WUG250BZdit0yjsZVhUpN2oFJQyuTJdQAPQmJvyJqdDDZ_4zSBi4vcz2PxWj42mAP9s1E2Ar0El=w1000" alt="Dra. Valéria Oliveira em seu consultório" fetchpriority="high"><figcaption>Dra. Valéria Oliveira<small>Consultório odontológico em Nazaré</small></figcaption></figure></section><div class="facts"><span><strong>24h</strong> · Horário informado no Maps</span><span><strong>4,8 / 5</strong> · 252 avaliações no Google Maps</span><span>Nazaré · Belém, PA</span></div></div>
@@ -110,6 +131,7 @@ function updateScroll() {
 addEventListener('scroll', () => { if (!scheduled) { scheduled = true; requestAnimationFrame(updateScroll); } }, {passive:true});
 updateScroll();
 </script></body></html>
+
 
 
 
