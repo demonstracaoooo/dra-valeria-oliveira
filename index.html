@@ -109,7 +109,7 @@ footer .wrap { padding-bottom: 24px; }
   .hero-copy {
     align-self: end;
     z-index: 1;
-    padding: 100px 5% 40px;
+    padding: 100px 5% calc(40px + clamp(26px, 5svh, 48px));
   }
 }
 </style>
@@ -147,6 +147,7 @@ function updateScroll() {
 addEventListener('scroll', () => { if (!scheduled) { scheduled = true; requestAnimationFrame(updateScroll); } }, {passive:true});
 updateScroll();
 </script></body></html>
+
 
 
 
